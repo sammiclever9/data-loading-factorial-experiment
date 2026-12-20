@@ -66,9 +66,13 @@ There was no evidence of drift across blocks (p = 0.37). A within-condition
 bootstrap gave slightly narrower intervals and the same conclusions.
 
 ## Prediction check
-| Prediction | Outcome |
-|---|---|
-| Rows has the largest main effect | Wrong: format was largest |
-| Parquet faster on average | Right |
-| Format x Columns is the strongest interaction | Right |
-| Ranking: rows, format, columns | Wrong: format, rows, columns |
+
+Predictions were written before data collection. Three of five were right.
+
+| # | Prediction | Outcome | Evidence |
+|---|---|---|---|
+| 1 | Rows will have the largest main effect | Wrong | Format was largest: 0.086 (about 11.7 times faster). Rows was 5.67 times, within the 5 to 10 times I predicted, but not the largest. |
+| 2 | Parquet will be faster than CSV on average | Right | Ratio 0.086 (95% CI 0.082 to 0.089). Parquet was faster in all 8 conditions. |
+| 3 | Fewer columns help Parquet more than CSV, giving the strongest interaction | Right | Format x Columns ratio 7.76 (7.12 to 8.45); the other interactions were 1.77 and 1.64. |
+| 4 | Ranking of main effects: rows, format, columns | Wrong | Observed order: format (11.7 times), rows (5.67), columns (4.93). |
+| 5 | Fastest is Parquet, 2 columns, 100K rows; slowest is CSV, all columns, 1M rows | Right | Fastest 0.0069 s; slowest 2.27 s. |
