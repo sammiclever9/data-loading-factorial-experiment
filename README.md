@@ -14,7 +14,7 @@ experiment comparing CSV and Parquet, using DuckDB from R.
   (Format x Columns ratio 7.76, 95% CI 7.12 to 8.45).
 - Three of my five predictions were right. Two were wrong (see below).
 
-![Dashboard](figures/dashboard.png)
+![Dashboard](design/Dashboard.png)
 
 ## Design
 
